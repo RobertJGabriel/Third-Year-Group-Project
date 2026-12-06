@@ -309,7 +309,7 @@ WHERE EXISTS (SELECT *
     function getTrainerDaySchedule($trainerId, $date){
 
       
-        $results = mysqli_query($this->con, "SELECT startTime, noOfHours FROM trainerSchedule WHERE trainerId = '".$trainerId."' AND date = '".$date."' ;" );
+        $results = mysqli_query($this->con, "SELECT startTime, noOfHours FROM trainerSchedule WHERE trainerId = '".mysqli_real_escape_string($this->con, $trainerId)."' AND date = '".mysqli_real_escape_string($this->con, $date)."' ;" );
         return $results;
     }
     
